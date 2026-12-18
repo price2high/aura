@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura — Authentic Junk Journal & Real Moments</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ee',
+                            200: '#f5edd7',
+                            300: '#ebdebe',
+                            400: '#dfcaa1',
+                            800: '#483d31',
+                            900: '#2c241c'
+                        },
+                        kraft: {
+                            100: '#f0e6d6',
+                            200: '#e3d2ba',
+                            300: '#cca984',
+                            400: '#b88f65',
+                            700: '#6d4f34',
+                            800: '#4d3723'
+                        },
+                        butter: {
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            400: '#facc15',
+                            500: '#eab308'
+                        },
+                        sage: {
+                            50: '#f2f7f4',
+                            100: '#e1ede6',
+                            200: '#c5dcce',
+                            400: '#7fa992',
+                            600: '#406e57',
+                            800: '#244535'
+                        },
+                        petal: {
+                            50: '#fdf2f4',
+                            100: '#fce7ea',
+                            200: '#fad0d8',
+                            400: '#ee92a3',
+                            500: '#dc667d',
+                            700: '#9d3146'
+                        },
+                        terracotta: {
+                            200: '#f4c7b8',
+                            400: '#d97d64',
+                            600: '#b8543b'
+                        },
+                        charcoalInk: '#332c27'
+                    },
+                    fontFamily: {
+                        handwritten: ['Caveat', 'Playpen Sans', 'cursive'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        typewriter: ['Courier Prime', 'monospace'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5edd7;
+            color: #332c27;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(rgba(109, 79, 52, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(220, 102, 125, 0.05) 1px, transparent 0);
+            background-size: 20px 20px, 40px 40px;
+        }
+
+        .font-handwritten { font-family: 'Caveat', cursive; }
+        .font-typewriter { font-family: 'Courier Prime', monospace; }
+        .font-book { font-family: 'Newsreader', Georgia, serif; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f5edd7; }
+        ::-webkit-scrollbar-thumb { background: #cca984; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b88f65; }
+
+        /* Tactile Junk Journal Layer Card */
+        .journal-spread {
+            background: #fffdfa;
+            border: 1px solid #ebd9bf;
+            box-shadow: 
+                0 1px 3px rgba(51, 44, 39, 0.05),
+                0 12px 28px -6px rgba(72, 61, 49, 0.12),
+                0 4px 8px -2px rgba(72, 61, 49, 0.06);
+            position: relative;
+        }
+
+        /* Lined memo paper texture */
+        .paper-lined {
+            background-color: #fbf7ee;
+            background-image: repeating-linear-gradient(transparent, transparent 23px, #e8dbc4 24px);
+            line-height: 24px;
+        }
+
+        /* Kraft paper swatch */
+        .kraft-paper {
+            background-color: #eddcc6;
+            background-image: radial-gradient(rgba(109, 79, 52, 0.15) 0.75px, transparent 0);
+            background-size: 8px 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+        }
+
+        /* Washi Tape Snippets */
+        .washi-strip-butter {
+            background: rgba(254, 240, 138, 0.88);
+            border-left: 2px dashed rgba(234, 179, 8, 0.4);
+            border-right: 2px dashed rgba(234, 179, 8, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transform: rotate(-2deg);
+        }
+
+        .washi-strip-petal {
+            background: rgba(250, 208, 216, 0.9);
+            border-left: 2px dashed rgba(220, 102, 125, 0.4);
+            border-right: 2px dashed rgba(220, 102, 125, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transform: rotate(2.5deg);
+        }
+
+        .washi-strip-sage {
+            background: rgba(197, 220, 206, 0.88);
+            border-left: 2px dashed rgba(64, 110, 87, 0.4);
+            border-right: 2px dashed rgba(64, 110, 87, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transform: rotate(-1.5deg);
+        }
+
+        /* Postage Stamp Scalloped Edge */
+        .postage-stamp {
+            background: #fffefb;
+            border: 2px dashed #cca984;
+            padding: 6px;
+            box-shadow: 1px 2px 5px rgba(0,0,0,0.07);
+        }
+
+        /* Polaroid Photo Frame */
+        .polaroid-frame {
+            background: #ffffff;
+            box-shadow: 0 6px 18px -4px rgba(72, 61, 49, 0.14), 0 2px 6px -1px rgba(72, 61, 49, 0.08);
+            border: 1px solid #f0e6d6;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+        }
+        .polaroid-frame:hover {
+            transform: translateY(-2px) rotate(0deg) !important;
+            box-shadow: 0 12px 24px -6px rgba(72, 61, 49, 0.18);
+        }
+
+        /* Paperclip Graphic */
+        .paperclip-accent {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            z-index: 20;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
+        }
+
+        /* Torn receipt bottom edge */
+        .torn-receipt-bottom {
+            background: radial-gradient(circle, transparent, transparent 4px, #fbf7ee 5px);
+            background-size: 12px 10px;
+            background-repeat: repeat-x;
+            background-position: bottom;
+            height: 10px;
+        }
+
+        /* Tilted Card Accents */
+        .tilt-left { transform: rotate(-1deg); }
+        .tilt-right { transform: rotate(1.2deg); }
+        .tilt-slight { transform: rotate(-0.5deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-petal-200 selection:text-petal-700">
+
+    <!-- Top Junk Journal Header -->
+    <header class="border-b border-cream-300 bg-cream-100/95 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 py-3 shadow-sm">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-petal-100 border border-petal-200 flex items-center justify-center text-petal-500 shadow-sm relative rotate-[-2deg]">
+                    <i class="fa-solid fa-note-sticky text-lg"></i>
+                    <i class="fa-solid fa-paperclip text-kraft-700 text-[11px] absolute -top-1.5 -right-1 rotate-45"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-handwritten text-2xl font-bold tracking-tight text-charcoalInk">Aura</span>
+                        <span class="text-[10px] font-typewriter tracking-widest uppercase px-2 py-0.5 rounded bg-kraft-200/80 text-kraft-800 border border-kraft-300">
+                            The Junk Journal • Unfiltered Life
+                        </span>
+                    </div>
+                    <p class="text-[11px] font-sans text-cream-800/80 hidden sm:block">A creative visual diary for women documenting uncurated days, paper ephemera, and candid memories.</p>
+                </div>
+            </div>
+
+            <!-- Top Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3 font-sans">
+                <!-- Nearby Sightings / Photo Radar Trigger -->
+                <button id="btn-open-radar" class="px-3.5 py-1.5 rounded-xl border border-sage-200 bg-sage-50 hover:bg-sage-100 text-sage-800 text-xs font-semibold flex items-center gap-2 transition shadow-sm" title="Discover nearby spots & events">
+                    <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+                    <span class="hidden sm:inline">Sightings & Events</span>
+                    <span id="spots-nearby-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-sage-600 text-white font-bold">4 Nearby</span>
+                </button>
+
+                <!-- Daily Prompt Jump Button -->
+                <button id="btn-jump-prompt" class="px-3 py-1.5 rounded-xl border border-butter-200 bg-butter-100/70 hover:bg-butter-100 text-kraft-800 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
+                    <i class="fa-solid fa-feather text-xs text-butter-500"></i>
+                    <span class="hidden md:inline">Today's Entry Challenge</span>
+                </button>
+
+                <!-- New Junk Journal Entry Button -->
+                <button id="btn-open-uploader" class="px-4 py-2 rounded-xl bg-petal-500 hover:bg-petal-700 text-white text-xs font-bold flex items-center gap-2 transition shadow-md shadow-petal-200/50">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>Paste New Spread</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-7">
+
+        <!-- DAILY JUNK JOURNAL STREAK & EPHEMERA STAMP LEDGER -->
+        <section id="streak-card-section" class="journal-spread rounded-3xl p-5 border border-kraft-300 relative overflow-hidden bg-[#fffdf9] shadow-md">
+            <div class="absolute -top-3 right-14 w-24 h-6 washi-strip-petal z-10 pointer-events-none"></div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-cream-200 pb-3.5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-petal-100 border border-petal-200 flex items-center justify-center text-petal-500 text-lg shadow-inner">
+                        <i class="fa-solid fa-stamp"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-typewriter text-xs font-bold uppercase tracking-wider text-charcoalInk">
+                                Daily Scrap Ledger & Pressed Streak
+                            </h3>
+                            <span class="text-[10px] font-typewriter px-2 py-0.5 rounded-full bg-petal-100 text-petal-700 font-bold border border-petal-200">
+                                Active Streak
+                            </span>
+                        </div>
+                        <p class="text-xs text-cream-800 mt-0.5 font-sans">
+                            Documenting everyday scraps consecutively keeps memory alive without performance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Counter Pill -->
+                <div class="flex items-center gap-2 bg-cream-100 px-3.5 py-1.5 rounded-2xl border border-cream-300">
+                    <i class="fa-solid fa-fire text-petal-500 text-xs"></i>
+                    <span id="streak-count-text" class="font-handwritten text-xl font-bold text-charcoalInk leading-none">6 Days</span>
+                    <span class="text-[10px] font-typewriter text-cream-800/80 uppercase tracking-widest pl-1">Stamped</span>
+                </div>
+            </div>
+
+            <!-- 7-Day Visual Stamp Strip -->
+            <div class="grid grid-cols-7 gap-2 sm:gap-3 pt-3.5" id="weekly-streak-stamps">
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-cream-50 text-center">
+                    <span class="text-[9px] font-typewriter uppercase text-kraft-700 font-bold">Mon</span>
+                    <span class="text-base my-0.5">☕</span>
+                    <span class="text-[8px] font-typewriter text-sage-600 font-bold">Logged</span>
+                </div>
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-cream-50 text-center">
+                    <span class="text-[9px] font-typewriter uppercase text-kraft-700 font-bold">Tue</span>
+                    <span class="text-base my-0.5">🌸</span>
+                    <span class="text-[8px] font-typewriter text-sage-600 font-bold">Logged</span>
+                </div>
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-cream-50 text-center">
+                    <span class="text-[9px] font-typewriter uppercase text-kraft-700 font-bold">Wed</span>
+                    <span class="text-base my-0.5">🎟️</span>
+                    <span class="text-[8px] font-typewriter text-sage-600 font-bold">Logged</span>
+                </div>
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-cream-50 text-center">
+                    <span class="text-[9px] font-typewriter uppercase text-kraft-700 font-bold">Thu</span>
+                    <span class="text-base my-0.5">🌿</span>
+                    <span class="text-[8px] font-typewriter text-sage-600 font-bold">Logged</span>
+                </div>
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-cream-50 text-center">
+                    <span class="text-[9px] font-typewriter uppercase text-kraft-700 font-bold">Fri</span>
+                    <span class="text-base my-0.5">🥨</span>
+                    <span class="text-[8px] font-typewriter text-sage-600 font-bold">Logged</span>
+                </div>
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-butter-100 border-2 border-butter-400 text-center shadow-sm">
+                    <span class="text-[9px] font-typewriter uppercase text-kraft-800 font-bold">Sat</span>
+                    <span class="text-base my-0.5">✨</span>
+                    <span class="text-[8px] font-typewriter text-charcoalInk font-bold">Today</span>
+                </div>
+                <div class="postage-stamp rounded-xl flex flex-col items-center justify-center py-2 bg-cream-100/50 text-center opacity-60">
+                    <span class="text-[9px] font-typewriter uppercase text-cream-800 font-bold">Sun</span>
+                    <span class="text-base my-0.5">🔒</span>
+                    <span class="text-[8px] font-typewriter text-cream-800">Day 7</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TODAY'S JUNK JOURNAL CHALLENGE BANNER -->
+        <section class="journal-spread rounded-3xl p-5 sm:p-6 border border-cream-300 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 tilt-slight">
+            <!-- Washi tape corner accents -->
+            <div class="absolute -top-3 left-10 w-28 h-6 washi-strip-butter z-10 pointer-events-none"></div>
+            <div class="absolute -bottom-3 right-12 w-24 h-6 washi-strip-petal z-10 pointer-events-none"></div>
+
+            <div class="flex items-start gap-4 z-10">
+                <div class="w-12 h-12 rounded-2xl bg-kraft-100 border border-kraft-300 flex items-center justify-center text-kraft-700 text-xl flex-shrink-0 shadow-inner rotate-[-3deg]">
+                    <i class="fa-solid fa-stamp"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-[10px] font-typewriter uppercase tracking-wider px-2 py-0.5 rounded bg-terracotta-200/60 text-terracotta-600 border border-terracotta-200 font-bold">
+                            Day 279 • Journal Prompt
+                        </span>
+                        <span class="text-xs text-cream-800/70 font-handwritten text-base">#UnfilteredScrapbook</span>
+                    </div>
+                    <h3 id="daily-challenge-title" class="font-book text-lg sm:text-xl font-medium text-charcoalInk leading-snug">
+                        "Document the unposed chaos: your coffee mug ring, the stack of unread mail, or the book open right now."
+                    </h3>
+                    <p class="text-xs text-cream-800 mt-1">Zero staged lighting. 112 women have pasted their real moments today.</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0 z-10">
+                <button id="btn-answer-challenge" class="px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-800 text-white font-sans font-bold text-xs flex items-center gap-2 transition shadow-sm">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Log to Journal</span>
+                </button>
+                <button id="btn-next-prompt" class="w-9 h-9 rounded-xl border border-cream-300 bg-cream-50 hover:bg-cream-200 text-charcoalInk flex items-center justify-center text-xs transition" title="Flip to next prompt">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Feed & Field Dispatch Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT 8-COLS: The Community Junk Journal Feed -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+
+                <!-- Ephemera Mood Filter Ribbon -->
+                <div class="flex items-center justify-between border-b border-cream-300 pb-3">
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1 max-w-full text-xs">
+                        <button class="mood-pill px-3.5 py-1.5 rounded-full bg-petal-500 text-white font-bold whitespace-nowrap shadow-sm transition" data-mood="all">
+                            All Journal Spreads
+                        </button>
+                        <button class="mood-pill px-3.5 py-1.5 rounded-full border border-cream-300 bg-white/80 text-charcoalInk hover:bg-white whitespace-nowrap transition" data-mood="cozy">
+                            ☕ Messy Kitchens & Reads
+                        </button>
+                        <button class="mood-pill px-3.5 py-1.5 rounded-full border border-cream-300 bg-white/80 text-charcoalInk hover:bg-white whitespace-nowrap transition" data-mood="nature">
+                            🌿 Dried Florals & Walks
+                        </button>
+                        <button class="mood-pill px-3.5 py-1.5 rounded-full border border-cream-300 bg-white/80 text-charcoalInk hover:bg-white whitespace-nowrap transition" data-mood="creative">
+                            🎨 Studio Scraps & Doodles
+                        </button>
+                        <button class="mood-pill px-3.5 py-1.5 rounded-full border border-cream-300 bg-white/80 text-charcoalInk hover:bg-white whitespace-nowrap transition" data-mood="errands">
+                            🏷️ Errands, Receipts & Bags
+                        </button>
+                    </div>
+
+                    <div class="hidden sm:flex items-center gap-1.5 text-xs text-cream-800 font-handwritten text-base">
+                        <i class="fa-solid fa-paperclip text-kraft-700"></i>
+                        <span>Candid Memories Only</span>
+                    </div>
+                </div>
+
+                <!-- Junk Journal Entries Feed Container -->
+                <div id="scrapbook-feed-container" class="flex flex-col gap-8">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+            </div>
+
+            <!-- RIGHT 4-COLS: Sightings & Events Radar, Ephemera Envelope & Field Guide -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+
+                <!-- Nearby Sighting & Aesthetic Events Radar -->
+                <div class="journal-spread rounded-3xl p-5 border border-cream-300 flex flex-col gap-4 relative overflow-hidden tilt-right">
+                    <div class="absolute -top-3 right-8 w-24 h-6 washi-strip-sage z-10 pointer-events-none"></div>
+                    <i class="fa-solid fa-paperclip text-kraft-700 text-lg paperclip-accent"></i>
+
+                    <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sage-100 flex items-center justify-center text-sage-600 text-xs">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <h4 class="font-typewriter text-xs font-bold uppercase tracking-wider text-charcoalInk">Sightings & Events Radar</h4>
+                        </div>
+                        <span class="text-[10px] font-sans px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 border border-sage-200 font-semibold">
+                            Within 3.5 mi
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-cream-800 leading-relaxed font-sans">
+                        Out on a stroll or running errands? Check out these inspiring local spots and events where women love snapping unposed photos and journaling moments:
+                    </p>
+
+                    <!-- Nearby Spots List -->
+                    <div id="nearby-spots-list" class="flex flex-col gap-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <button id="btn-request-location" class="w-full py-2.5 rounded-xl border border-kraft-300 bg-kraft-100 hover:bg-kraft-200 text-kraft-800 text-xs font-bold flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-location-crosshairs text-kraft-700"></i>
+                        <span>Refresh Sighting Coordinates</span>
+                    </button>
+                </div>
+
+                <!-- Ephemera & Junk Journal Tips Pocket -->
+                <div class="journal-spread rounded-3xl p-5 border border-cream-300 flex flex-col gap-3 relative tilt-left">
+                    <div class="absolute -top-3 left-10 w-24 h-6 washi-strip-petal z-10 pointer-events-none"></div>
+
+                    <div class="flex items-center gap-2 text-terracotta-600 font-bold text-xs font-typewriter uppercase tracking-wider">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>The Art of Junk Journaling</span>
+                    </div>
+                    
+                    <ul class="space-y-2.5 text-xs text-cream-800 font-sans">
+                        <li class="flex items-start gap-2">
+                            <span class="text-terracotta-600 font-bold">•</span>
+                            <span><strong>Save everyday slips:</strong> Coffee receipts, bakery labels, dried blossoms from sidewalk cracks, and train tickets tell honest stories.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-terracotta-600 font-bold">•</span>
+                            <span><strong>Resist curating:</strong> Leave the messy background in. That pile of mail and unwashed coffee mug represent real life happening right now.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-terracotta-600 font-bold">•</span>
+                            <span><strong>Write raw thoughts:</strong> Write in your actual handwriting without editing for an audience.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Junk Journal Envelope Note -->
+                <div class="postage-stamp rounded-2xl bg-cream-50 p-4 border border-kraft-300 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-butter-100 border border-butter-200 flex items-center justify-center text-butter-500 text-base">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-typewriter uppercase font-bold text-kraft-700 tracking-wider block">Today's Daily Scrap</span>
+                            <span class="text-xs font-handwritten text-base font-bold text-charcoalInk">"Collect the bits other people throw away."</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-typewriter px-2 py-0.5 rounded bg-kraft-200 text-kraft-800">Vol. 4</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Junk Journal Entry Uploader Modal -->
+    <div id="upload-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="journal-spread rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden border border-cream-300 shadow-2xl">
+            <!-- Modal Header -->
+            <div class="p-4 border-b border-cream-200 flex items-center justify-between bg-cream-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-petal-100 flex items-center justify-center text-petal-500 text-xs">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="font-sans font-bold text-sm text-charcoalInk">Paste a New Junk Journal Spread</h3>
+                </div>
+                <button id="close-upload-modal" class="w-8 h-8 rounded-xl border border-cream-300 bg-white text-cream-800 hover:text-petal-500 flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body Form -->
+            <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+                <!-- Image or Video Preview Area -->
+                <div id="upload-preview-container" class="relative w-full aspect-[4/3] rounded-2xl border-2 border-dashed border-kraft-300 bg-cream-50 flex flex-col items-center justify-center overflow-hidden cursor-pointer group hover:border-petal-400 transition">
+                    <img id="upload-image-preview" src="" class="w-full h-full object-cover hidden" alt="Upload Preview">
+                    <video id="upload-video-preview" src="" controls class="w-full h-full object-cover hidden"></video>
+
+                    <div id="upload-placeholder-content" class="flex flex-col items-center justify-center p-6 text-center text-cream-800 group-hover:text-petal-500 transition">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-kraft-700 text-xl shadow-sm mb-2 border border-cream-300">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <p class="font-bold text-xs text-charcoalInk">Click to upload photo or short video</p>
+                        <p class="text-[10px] text-cream-800 mt-1">Candid moments, coffee spills, sunsets, messy studios • JPEG, PNG, MP4</p>
+                    </div>
+
+                    <input type="file" id="media-file-input" accept="image/*,video/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                </div>
+
+                <!-- Handwritten Journal Reflection -->
+                <div>
+                    <label class="text-[11px] font-bold text-charcoalInk block mb-1">Your Handwritten Note or Memory Reflection:</label>
+                    <textarea id="post-caption-input" rows="3" placeholder="What was happening in this exact moment? (e.g. spilled my matcha, but found an old train ticket in my coat pocket...)" class="w-full bg-cream-50 paper-lined border border-cream-300 rounded-2xl p-3 text-sm font-handwritten text-lg leading-relaxed text-charcoalInk placeholder-cream-800/50 focus:outline-none focus:border-kraft-400 transition"></textarea>
+                </div>
+
+                <!-- Location & Mood Tags -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-[10px] font-bold text-cream-800 block mb-1">Spot / Location:</label>
+                        <input type="text" id="post-location-input" placeholder="e.g. Kitchen table, Sunday Market, Bus stop..." class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs text-charcoalInk focus:border-kraft-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-cream-800 block mb-1">Spread Category:</label>
+                        <select id="post-mood-select" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs text-charcoalInk focus:border-kraft-400 outline-none">
+                            <option value="cozy">☕ Messy Kitchens & Reads</option>
+                            <option value="nature">🌿 Dried Florals & Walks</option>
+                            <option value="creative">🎨 Studio Scraps & Doodles</option>
+                            <option value="errands">🏷️ Errands, Receipts & Bags</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Paper Scrap & Tape Style Selection -->
+                <div>
+                    <label class="text-[10px] font-bold text-cream-800 block mb-1">Washi Tape Accent:</label>
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="tape-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-butter-100 text-xs text-kraft-800 font-bold active" data-tape="washi-strip-butter">Butter Floral</button>
+                        <button type="button" class="tape-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-petal-100 text-xs text-petal-700" data-tape="washi-strip-petal">Petal Pink</button>
+                        <button type="button" class="tape-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-sage-100 text-xs text-sage-800" data-tape="washi-strip-sage">Matcha Sage</button>
+                    </div>
+                </div>
+
+                <!-- Ephemera Stamp / Sticker Selector -->
+                <div>
+                    <label class="text-[10px] font-bold text-cream-800 block mb-1">Add Junk Journal Stamp:</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" class="sticker-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-white text-xs hover:border-petal-400 active" data-sticker="🌸 Pressed Blossom">🌸 Pressed Blossom</button>
+                        <button type="button" class="sticker-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-white text-xs hover:border-petal-400" data-sticker="☕ Spilled Coffee">☕ Spilled Coffee</button>
+                        <button type="button" class="sticker-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-white text-xs hover:border-petal-400" data-sticker="🎟️ Ticket Stub">🎟️ Ticket Stub</button>
+                        <button type="button" class="sticker-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-white text-xs hover:border-petal-400" data-sticker="🌿 Garden Finding">🌿 Garden Finding</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-cream-200 bg-cream-100 flex items-center justify-between">
+                <span class="text-[10px] text-cream-800 font-typewriter">
+                    <i class="fa-solid fa-paperclip text-kraft-700"></i> Documented in real time
+                </span>
+                <button id="btn-submit-post" class="px-5 py-2.5 rounded-xl bg-petal-500 hover:bg-petal-700 text-white font-sans font-bold text-xs flex items-center gap-2 shadow-sm transition">
+                    <i class="fa-solid fa-stamp"></i>
+                    <span>Pin to Junk Journal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sighting & Photo Walk Spot Detail Modal -->
+    <div id="spot-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="journal-spread rounded-3xl max-w-md w-full p-6 border border-cream-300 shadow-2xl flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
+                    <span id="spot-modal-dist" class="text-xs font-bold text-sage-800 font-typewriter">0.4 miles away</span>
+                </div>
+                <button id="close-spot-modal" class="w-8 h-8 rounded-xl border border-cream-300 bg-white text-cream-800 hover:text-petal-500 flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <h3 id="spot-modal-name" class="font-book text-xl font-bold text-charcoalInk">The Conservatory Glasshouse</h3>
+                <p id="spot-modal-desc" class="text-xs text-cream-800 leading-relaxed font-sans">
+                    Quiet Victorian glasshouse filled with ferns and soft afternoon light. Perfect for an unposed reading photo or coffee snap.
+                </p>
+            </div>
+
+            <div class="bg-cream-100 p-3.5 rounded-2xl border border-cream-200 text-xs space-y-2 font-sans">
+                <div class="flex items-center gap-2 text-charcoalInk">
+                    <i class="fa-solid fa-sun text-butter-500 text-sm"></i>
+                    <span><strong>Best Natural Light:</strong> 4:30 PM – 5:45 PM (Golden Hour)</span>
+                </div>
+                <div class="flex items-center gap-2 text-charcoalInk">
+                    <i class="fa-solid fa-camera text-petal-500 text-sm"></i>
+                    <span><strong>Junk Journal Idea:</strong> Snap your book or shoes against the stone floor.</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="btn-spot-snap-now" class="w-full py-2.5 rounded-xl bg-sage-600 hover:bg-sage-800 text-white font-sans font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>I'm Here — Take Photo For Journal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wholesome Toast Notification -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-2xl border border-kraft-300 bg-cream-50 text-charcoalInk text-xs font-sans shadow-xl flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-stamp text-petal-500"></i>
+        <span id="toast-text">Moment captured in journal.</span>
+    </div>
+
+    <script>
+        // Seed database of junk journal entries with real photos, handwritten notes, and paper ephemera
+        let communityPosts = [
+            {
+                id: "post-1",
+                author: "maya_journals",
+                authorName: "Maya L.",
+                avatarColor: "bg-petal-200 text-petal-700",
+                location: "Corner Window Desk • Morning",
+                timeAgo: "25m ago",
+                mood: "cozy",
+                tapeStyle: "washi-strip-butter",
+                sticker: "🌸 Pressed Blossom",
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+                isVideo: false,
+                ephemeraTag: "Receipt #0412 • Oat Latte",
+                tiltClass: "tilt-left",
+                caption: "half-cold oat latte, dog snoring under my slippers, and chapter 14. nobody posted the stack of unfolded laundry sitting 3 inches to the left of this frame, so here is your reminder that real houses are lived in ☕",
+                comments: [
+                    { author: "chloe.b", text: "this makes me feel so much better about my current floor pile haha love you!" },
+                    { author: "soph_99", text: "what book is this? lighting is so cozy 🌿" }
+                ],
+                heartsCount: 19,
+                hasHearted: false
+            },
+            {
+                id: "post-2",
+                author: "elena_botanics",
+                authorName: "Elena V.",
+                avatarColor: "bg-sage-200 text-sage-800",
+                location: "Greenhouse Sidewalk • Afternoon",
+                timeAgo: "1h ago",
+                mood: "nature",
+                tapeStyle: "washi-strip-sage",
+                sticker: "🌿 Garden Finding",
+                image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80",
+                isVideo: false,
+                ephemeraTag: "Tram Ticket #9 • Pressed Leaf",
+                tiltClass: "tilt-right",
+                caption: "found this little wild fern nook right next to the bus stop. took 5 minutes to just breathe and watch the afternoon sun hit the moss. life is loud right now but this corner was quiet.",
+                comments: [
+                    { author: "hannah_m", text: "needed this reminder to look around on my walk today ✨" }
+                ],
+                heartsCount: 26,
+                hasHearted: true
+            },
+            {
+                id: "post-3",
+                author: "clara_kitchen",
+                authorName: "Clara S.",
+                avatarColor: "bg-kraft-200 text-kraft-800",
+                location: "Flour-Covered Counter • Sunday",
+                timeAgo: "3h ago",
+                mood: "creative",
+                tapeStyle: "washi-strip-petal",
+                sticker: "☕ Spilled Coffee",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+                isVideo: false,
+                ephemeraTag: "Bakery Bag Clipping • Sourdough",
+                tiltClass: "tilt-slight",
+                caption: "flour literally in my eyelashes and the loaf came out completely lopsided, but the kitchen smells like rosemary and toasted butter. perfection is so boring anyway.",
+                comments: [
+                    { author: "emma_art", text: "lopsided bread tastes 1000x better, confirmed by science!" }
+                ],
+                heartsCount: 34,
+                hasHearted: false
+            }
+        ];
+
+        // Curated Nearby Sightings & Events
+        const nearbyAestheticSpots = [
+            {
+                id: "spot-1",
+                name: "The Ivy Solarium & Herb Nursery",
+                category: "Golden Hour Sighting",
+                dist: "0.3 mi",
+                bestTime: "5:00 PM – Sunset",
+                desc: "An open brick courtyard overgrown with English ivy and afternoon sunbeams. No crowds, gentle breeze, quiet wooden benches.",
+                challenge: "Photograph whatever book, coffee cup, or tote bag you're holding against the weathered brick wall."
+            },
+            {
+                id: "spot-2",
+                name: "Heritage Free Library Box & Bench",
+                category: "Cozy Book Nook",
+                dist: "0.6 mi",
+                bestTime: "Anytime",
+                desc: "A hand-carved cedar book-exchange box surrounded by field marigolds and a vintage park bench.",
+                challenge: "Photograph the title of the first book you pull out alongside your shoes."
+            },
+            {
+                id: "spot-3",
+                name: "Canal Walkway Limestone Footbridge",
+                category: "Walking Path Sight",
+                dist: "1.1 mi",
+                bestTime: "Early Morning / Golden Hour",
+                desc: "Arched limestone bridge crossing quiet water. Perfect reflections and wild ducks swimming by.",
+                challenge: "Capture the movement of the water under the bridge without staging yourself."
+            },
+            {
+                id: "spot-4",
+                name: "Weekend Vintage & Ephemera Courtyard",
+                category: "Local Flea Market Event",
+                dist: "1.4 mi",
+                bestTime: "Saturday & Sunday until 5 PM",
+                desc: "Outdoor pop-up market filled with vintage postcards, ceramic mugs, antique prints, and dried lavender.",
+                challenge: "Photograph the most nostalgic physical object or paper clipping you come across."
+            }
+        ];
+
+        // Daily Junk Journal Prompts Deck
+        const realityChallengesDeck = [
+            "Document the unposed chaos: your coffee mug ring, the stack of unread mail, or the book open right now.",
+            "Take a picture of the sky above your roof right this second. No waiting for better clouds.",
+            "Photograph the contents of your tote bag or pockets dumped out on your desk or bed.",
+            "Show what your shoes look like right now and where they've walked today.",
+            "Photograph whatever meal or snack you are eating, exactly as it was served on the plate.",
+            "Find a torn receipt, ticket, or label from today and photograph it next to your keys."
+        ];
+
+        let activeMoodFilter = 'all';
+        let currentPromptIndex = 0;
+        let selectedTape = "washi-strip-butter";
+        let selectedSticker = "🌸 Pressed Blossom";
+        let uploadedMediaData = null;
+        let isUploadedVideo = false;
+
+        // Daily Junk Journal Ephemera Streak State
+        let journalStreak = {
+            count: 6,
+            hasLoggedToday: true,
+            days: [
+                { day: "Mon", emoji: "☕", status: "Logged" },
+                { day: "Tue", emoji: "🌸", status: "Logged" },
+                { day: "Wed", emoji: "🎟️", status: "Logged" },
+                { day: "Thu", emoji: "🌿", status: "Logged" },
+                { day: "Fri", emoji: "🥨", status: "Logged" },
+                { day: "Sat", emoji: "✨", status: "Active" },
+                { day: "Sun", emoji: "🔒", status: "Day 7" }
+            ]
+        };
+
+        function showToast(text) {
+            const toast = document.getElementById('toast-message');
+            document.getElementById('toast-text').innerText = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Render Junk Journal Feed
+        function renderScrapbookFeed() {
+            const container = document.getElementById('scrapbook-feed-container');
+            container.innerHTML = '';
+
+            const filtered = communityPosts.filter(p => activeMoodFilter === 'all' || p.mood === activeMoodFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="journal-spread rounded-3xl p-8 text-center text-cream-800">
+                        <i class="fa-solid fa-note-sticky text-3xl text-kraft-400 mb-2"></i>
+                        <h4 class="font-book text-lg font-bold text-charcoalInk">No journal entries in this category yet</h4>
+                        <p class="text-xs mt-1">Be the first to paste a scrap or photo in this section!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(post => {
+                const card = document.createElement('article');
+                card.className = `journal-spread rounded-3xl p-5 sm:p-7 border border-cream-300 flex flex-col gap-4 relative ${post.tiltClass || ''}`;
+
+                // Washi tape header accent
+                const tapeHtml = `<div class="absolute -top-3 left-12 w-28 h-6 ${post.tapeStyle || 'washi-strip-butter'} z-10 pointer-events-none"></div>`;
+                const paperclipHtml = `<i class="fa-solid fa-paperclip text-kraft-700 text-lg paperclip-accent"></i>`;
+
+                // Media display (Image or Video) in Polaroid Framing
+                let mediaHtml = '';
+                if (post.isVideo) {
+                    mediaHtml = `
+                        <div class="polaroid-frame p-2.5 rounded-2xl bg-white relative">
+                            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-charcoalInk relative">
+                                <video src="${post.image}" controls class="w-full h-full object-cover"></video>
+                            </div>
+                            <div class="pt-2 px-1 flex items-center justify-between text-[11px] font-handwritten text-charcoalInk">
+                                <span>${post.location}</span>
+                                <span class="font-typewriter text-[9px] text-cream-800">${post.timeAgo}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    mediaHtml = `
+                        <div class="polaroid-frame p-2.5 rounded-2xl bg-white relative group">
+                            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-cream-100 relative">
+                                <img src="${post.image}" alt="Journal Entry" class="w-full h-full object-cover">
+                                <!-- Ephemera Sticker Badge -->
+                                <div class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 border border-kraft-200 text-xs font-handwritten font-bold text-charcoalInk shadow-sm">
+                                    ${post.sticker || '🌸 Pressed Blossom'}
+                                </div>
+                            </div>
+                            <div class="pt-2 px-1 flex items-center justify-between text-[11px] font-handwritten text-charcoalInk">
+                                <span class="text-sm font-bold">${post.location}</span>
+                                <span class="font-typewriter text-[9px] text-cream-800">${post.timeAgo}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Render comments
+                let commentsHtml = '';
+                post.comments.forEach(c => {
+                    commentsHtml += `
+                        <div class="text-xs font-sans text-cream-800 bg-cream-50 p-2.5 rounded-xl border border-cream-200">
+                            <strong class="text-charcoalInk font-bold">@${c.author}</strong>: ${c.text}
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    ${tapeHtml}
+                    ${paperclipHtml}
+
+                    <!-- Author & Ephemera Header -->
+                    <div class="flex items-center justify-between border-b border-cream-200/80 pb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full ${post.avatarColor} font-bold flex items-center justify-center text-xs shadow-sm border border-cream-300">
+                                ${post.authorName.charAt(0)}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h4 class="text-xs font-sans font-bold text-charcoalInk">${post.authorName}</h4>
+                                    <span class="text-[11px] font-sans text-cream-800/70">@${post.author}</span>
+                                </div>
+                                <span class="text-[10px] font-typewriter text-kraft-700 flex items-center gap-1">
+                                    <i class="fa-solid fa-tag text-[9px]"></i> ${post.ephemeraTag || 'Journal Ephemera'}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-typewriter text-cream-800/70">${post.timeAgo}</span>
+                    </div>
+
+                    <!-- Photo / Video in Polaroid Frame -->
+                    ${mediaHtml}
+
+                    <!-- Handwritten Journal Caption -->
+                    <div class="p-4 paper-lined rounded-2xl border border-cream-200 shadow-inner">
+                        <p class="font-handwritten text-xl text-charcoalInk leading-relaxed">
+                            "${post.caption}"
+                        </p>
+                    </div>
+
+                    <!-- Interactions Ribbon -->
+                    <div class="flex items-center justify-between pt-1 border-t border-cream-200">
+                        <div class="flex items-center gap-2.5">
+                            <!-- Felt / Resonated Button -->
+                            <button class="btn-heart-post px-3 py-1.5 rounded-xl border border-cream-300 hover:border-petal-400 text-xs font-sans font-semibold flex items-center gap-1.5 transition ${post.hasHearted ? 'bg-petal-100 text-petal-500 border-petal-300' : 'bg-white text-cream-800'}" data-id="${post.id}">
+                                <i class="${post.hasHearted ? 'fa-solid' : 'fa-regular'} fa-heart text-petal-500"></i>
+                                <span>${post.hasHearted ? 'Resonated' : 'Relatable'}</span>
+                                <span class="text-[10px] opacity-70">(${post.heartsCount})</span>
+                            </button>
+
+                            <!-- Leave Note Button -->
+                            <button class="btn-open-reply px-3 py-1.5 rounded-xl border border-cream-300 bg-white hover:border-kraft-400 text-xs font-sans text-cream-800 flex items-center gap-1.5 transition" data-id="${post.id}">
+                                <i class="fa-regular fa-comment text-kraft-700"></i>
+                                <span>Write Note</span>
+                            </button>
+                        </div>
+
+                        <span class="text-[10px] font-typewriter text-cream-800/70">
+                            Unfiltered Entry
+                        </span>
+                    </div>
+
+                    <!-- Notes / Comments Section -->
+                    <div class="space-y-2 mt-1">
+                        ${commentsHtml}
+                    </div>
+
+                    <!-- Reply Inline Box (Hidden by default) -->
+                    <div id="reply-box-${post.id}" class="hidden pt-2 border-t border-cream-200">
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="reply-input-${post.id}" placeholder="Write a genuine thought or reflection..." class="flex-1 bg-white border border-cream-300 rounded-xl px-3 py-1.5 text-xs text-charcoalInk focus:border-petal-400 outline-none">
+                            <button class="btn-send-reply px-3.5 py-1.5 rounded-xl bg-petal-500 hover:bg-petal-700 text-white font-sans text-xs font-bold transition" data-id="${post.id}">
+                                Pin Note
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Wire Heart Reaction
+                card.querySelector('.btn-heart-post').onclick = () => {
+                    post.hasHearted = !post.hasHearted;
+                    post.heartsCount += post.hasHearted ? 1 : -1;
+                    renderScrapbookFeed();
+                    showToast(post.hasHearted ? "Shared resonance with this moment." : "Reaction removed.");
+                };
+
+                // Wire Reply Toggle
+                const replyToggle = card.querySelector('.btn-open-reply');
+                const replyBox = card.querySelector(`#reply-box-${post.id}`);
+                replyToggle.onclick = () => {
+                    replyBox.classList.toggle('hidden');
+                };
+
+                // Wire Reply Submission
+                const sendReplyBtn = card.querySelector('.btn-send-reply');
+                sendReplyBtn.onclick = () => {
+                    const input = card.querySelector(`#reply-input-${post.id}`);
+                    const text = input.value.trim();
+                    if (!text) return;
+                    post.comments.push({ author: "you", text: text });
+                    renderScrapbookFeed();
+                    showToast("Note added to journal spread!");
+                };
+
+                container.appendChild(card);
+            });
+        }
+
+        // Render Nearby Sightings & Events
+        function renderNearbySpots() {
+            const container = document.getElementById('nearby-spots-list');
+            container.innerHTML = '';
+
+            nearbyAestheticSpots.forEach(spot => {
+                const item = document.createElement('div');
+                item.className = "p-3 rounded-2xl bg-cream-50 hover:bg-white border border-cream-200 hover:border-sage-400 transition cursor-pointer flex items-center justify-between gap-3 group";
+                item.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="text-[9px] font-typewriter uppercase font-bold px-1.5 py-0.5 rounded bg-sage-100 text-sage-800">${spot.category}</span>
+                            <span class="text-[10px] text-cream-800/70 font-sans">${spot.dist}</span>
+                        </div>
+                        <h5 class="text-xs font-sans font-bold text-charcoalInk truncate group-hover:text-sage-800 transition">${spot.name}</h5>
+                        <p class="text-[10px] text-cream-800 line-clamp-1 font-sans">${spot.desc}</p>
+                    </div>
+                    <button class="w-7 h-7 rounded-lg bg-white border border-cream-200 text-sage-800 flex items-center justify-center text-xs group-hover:bg-sage-100 transition flex-shrink-0">
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                `;
+
+                item.onclick = () => openSpotModal(spot);
+                container.appendChild(item);
+            });
+        }
+
+        function openSpotModal(spot) {
+            document.getElementById('spot-modal-name').innerText = spot.name;
+            document.getElementById('spot-modal-desc').innerText = spot.desc;
+            document.getElementById('spot-modal-dist').innerText = `${spot.dist} from current coordinates`;
+            
+            const snapBtn = document.getElementById('btn-spot-snap-now');
+            snapBtn.onclick = () => {
+                document.getElementById('spot-modal').classList.add('hidden');
+                document.getElementById('post-location-input').value = spot.name;
+                document.getElementById('upload-modal').classList.remove('hidden');
+            };
+
+            document.getElementById('spot-modal').classList.remove('hidden');
+        }
+
+        // Handle File Selection (Photo or Short Video)
+        function handleFileSelection(file) {
+            if (!file) return;
+
+            const reader = new FileReader();
+            const imgPreview = document.getElementById('upload-image-preview');
+            const vidPreview = document.getElementById('upload-video-preview');
+            const placeholder = document.getElementById('upload-placeholder-content');
+
+            reader.onload = (e) => {
+                uploadedMediaData = e.target.result;
+                if (file.type.startsWith('video/')) {
+                    isUploadedVideo = true;
+                    vidPreview.src = uploadedMediaData;
+                    vidPreview.classList.remove('hidden');
+                    imgPreview.classList.add('hidden');
+                } else {
+                    isUploadedVideo = false;
+                    imgPreview.src = uploadedMediaData;
+                    imgPreview.classList.remove('hidden');
+                    vidPreview.classList.add('hidden');
+                }
+                placeholder.classList.add('hidden');
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // DOM Listeners & Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            renderScrapbookFeed();
+            renderNearbySpots();
+
+            // Challenge Shuffle
+            document.getElementById('btn-next-prompt').onclick = () => {
+                currentPromptIndex = (currentPromptIndex + 1) % realityChallengesDeck.length;
+                document.getElementById('daily-challenge-title').innerText = `"${realityChallengesDeck[currentPromptIndex]}"`;
+                showToast("New journal prompt revealed!");
+            };
+
+            document.getElementById('btn-jump-prompt').onclick = () => {
+                currentPromptIndex = (currentPromptIndex + 1) % realityChallengesDeck.length;
+                document.getElementById('daily-challenge-title').innerText = `"${realityChallengesDeck[currentPromptIndex]}"`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast("Here is today's junk journal prompt!");
+            };
+
+            document.getElementById('btn-answer-challenge').onclick = () => {
+                document.getElementById('post-caption-input').value = `[Prompt: ${realityChallengesDeck[currentPromptIndex]}]\n`;
+                document.getElementById('upload-modal').classList.remove('hidden');
+            };
+
+            // Mood Filter Pills
+            document.querySelectorAll('.mood-pill').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.mood-pill').forEach(b => {
+                        b.className = "mood-pill px-3.5 py-1.5 rounded-full border border-cream-300 bg-white/80 text-charcoalInk hover:bg-white whitespace-nowrap transition";
+                    });
+                    btn.className = "mood-pill px-3.5 py-1.5 rounded-full bg-petal-500 text-white font-bold whitespace-nowrap shadow-sm transition";
+                    activeMoodFilter = btn.getAttribute('data-mood');
+                    renderScrapbookFeed();
+                };
+            });
+
+            // Uploader Modal Triggers
+            document.getElementById('btn-open-uploader').onclick = () => {
+                document.getElementById('upload-modal').classList.remove('hidden');
+            };
+            document.getElementById('close-upload-modal').onclick = () => {
+                document.getElementById('upload-modal').classList.add('hidden');
+            };
+
+            // Spots Radar Trigger
+            document.getElementById('btn-open-radar').onclick = () => {
+                document.getElementById('nearby-spots-list').scrollIntoView({ behavior: 'smooth' });
+                showToast("Scanning sightings & photo spots near your coordinates...");
+            };
+
+            document.getElementById('btn-request-location').onclick = () => {
+                showToast("Coordinates updated. 4 photo spots & events nearby.");
+            };
+
+            document.getElementById('close-spot-modal').onclick = () => {
+                document.getElementById('spot-modal').classList.add('hidden');
+            };
+
+            // Media File Input
+            document.getElementById('media-file-input').onchange = (e) => {
+                const file = e.target.files[0];
+                handleFileSelection(file);
+            };
+
+            // Tape Style Selector
+            document.querySelectorAll('.tape-btn').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.tape-btn').forEach(b => {
+                        b.classList.remove('ring-2', 'ring-kraft-700', 'font-bold');
+                    });
+                    btn.classList.add('ring-2', 'ring-kraft-700', 'font-bold');
+                    selectedTape = btn.getAttribute('data-tape');
+                };
+            });
+
+            // Sticker Selector
+            document.querySelectorAll('.sticker-btn').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.sticker-btn').forEach(b => {
+                        b.className = "sticker-btn px-2.5 py-1 rounded-lg border border-cream-300 bg-white text-xs hover:border-petal-400";
+                    });
+                    btn.className = "sticker-btn px-2.5 py-1 rounded-lg border border-petal-500 bg-petal-100 text-petal-700 font-bold text-xs";
+                    selectedSticker = btn.getAttribute('data-sticker');
+                };
+            });
+
+            // Streak Badge Scroll and Inspector Trigger
+            document.getElementById('btn-streak-badge').onclick = () => {
+                const section = document.getElementById('streak-card-section');
+                section.scrollIntoView({ behavior: 'smooth' });
+                showToast(`🪵 You're on a ${journalStreak.count}-day Junk Journal streak!`);
+            };
+
+            // Submit Post to Junk Journal
+            document.getElementById('btn-submit-post').onclick = () => {
+                const caption = document.getElementById('post-caption-input').value.trim() || "Just an unedited moment from today.";
+                const location = document.getElementById('post-location-input').value.trim() || "Kitchen Counter • Sunday Morning";
+                const mood = document.getElementById('post-mood-select').value;
+
+                const defaultFallbackImg = "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80";
+
+                const newPost = {
+                    id: "post-" + Date.now(),
+                    author: "you",
+                    authorName: "You",
+                    avatarColor: "bg-petal-500 text-white",
+                    location: location,
+                    timeAgo: "Just now",
+                    mood: mood,
+                    tapeStyle: selectedTape,
+                    sticker: selectedSticker,
+                    image: uploadedMediaData || defaultFallbackImg,
+                    isVideo: isUploadedVideo,
+                    ephemeraTag: "Journal Note #" + Math.floor(100 + Math.random() * 900),
+                    tiltClass: Math.random() > 0.5 ? "tilt-left" : "tilt-right",
+                    caption: caption,
+                    comments: [],
+                    heartsCount: 1,
+                    hasHearted: true
+                };
+
+                communityPosts.unshift(newPost);
+                renderScrapbookFeed();
+
+                // Advance or confirm streak on new entry
+                if (!journalStreak.hasLoggedToday) {
+                    journalStreak.count += 1;
+                    journalStreak.hasLoggedToday = true;
+                }
+                document.getElementById('header-streak-days').innerText = journalStreak.count;
+                document.getElementById('streak-count-text').innerText = `${journalStreak.count} Days`;
+
+                // Reset modal state
+                document.getElementById('post-caption-input').value = '';
+                document.getElementById('post-location-input').value = '';
+                document.getElementById('upload-image-preview').classList.add('hidden');
+                document.getElementById('upload-video-preview').classList.add('hidden');
+                document.getElementById('upload-placeholder-content').classList.remove('hidden');
+                uploadedMediaData = null;
+                isUploadedVideo = false;
+
+                document.getElementById('upload-modal').classList.add('hidden');
+                showToast(`Pinned to journal! 🌸 ${journalStreak.count}-Day streak continued.`);
+            };
+        });
+    </script>
+</body>
+</html>
