@@ -14,8 +14,8 @@
                         cream: {
                             50: '#fdfbf7',
                             100: '#fbf7ee',
-                            200: '#f5edd7',
-                            300: '#ebdebe',
+                            200: '#f3e7cb',
+                            300: '#e8d7b0',
                             400: '#dfcaa1',
                             800: '#483d31',
                             900: '#2c241c'
@@ -23,8 +23,8 @@
                         kraft: {
                             100: '#f0e6d6',
                             200: '#e3d2ba',
-                            300: '#cca984',
-                            400: '#b88f65',
+                            300: '#c69e6d',
+                            400: '#ad7f4e',
                             700: '#6d4f34',
                             800: '#4d3723'
                         },
@@ -45,8 +45,8 @@
                         petal: {
                             50: '#fdf2f4',
                             100: '#fce7ea',
-                            200: '#fad0d8',
-                            400: '#ee92a3',
+                            200: '#f8cbd4',
+                            400: '#ec8a9e',
                             500: '#dc667d',
                             700: '#9d3146'
                         },
@@ -72,16 +72,19 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playpen+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             background-color: #f5edd7;
             color: #332c27;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-image: 
-                radial-gradient(rgba(109, 79, 52, 0.08) 1px, transparent 0),
-                radial-gradient(rgba(220, 102, 125, 0.05) 1px, transparent 0);
-            background-size: 20px 20px, 40px 40px;
+            background-image:
+                radial-gradient(rgba(109, 79, 52, 0.07) 1px, transparent 0),
+                radial-gradient(rgba(220, 102, 125, 0.05) 1px, transparent 0),
+                radial-gradient(rgba(127, 169, 146, 0.05) 1.5px, transparent 0),
+                repeating-linear-gradient(0deg, rgba(109, 79, 52, 0.028) 0 2px, transparent 2px 5px),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0 1px, transparent 1px 4px);
+            background-size: 20px 20px, 40px 40px, 56px 56px, 100% 5px, 4px 100%;
         }
 
         .font-handwritten { font-family: 'Caveat', cursive; }
@@ -97,7 +100,8 @@
         .journal-spread {
             background: #fffdfa;
             border: 1px solid #ebd9bf;
-            box-shadow: 
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.75),
                 0 1px 3px rgba(51, 44, 39, 0.05),
                 0 12px 28px -6px rgba(72, 61, 49, 0.12),
                 0 4px 8px -2px rgba(72, 61, 49, 0.06);
@@ -186,6 +190,61 @@
         .tilt-left { transform: rotate(-1deg); }
         .tilt-right { transform: rotate(1.2deg); }
         .tilt-slight { transform: rotate(-0.5deg); }
+    </style>
+    <style>
+        /* ===== Aura restyle: tactile junk-journal finish (presentation only) ===== */
+
+        ::selection { background: #fad0d8; color: #9d3146; }
+        html { scroll-behavior: smooth; }
+
+        /* Stitched dashed edge under the header, like a sewn journal binding */
+        header { border-bottom: 2px dashed rgba(173, 127, 78, 0.45) !important; }
+
+        /* Warm the modal scrims from flat black to deep cocoa ink */
+        #upload-modal, #spot-modal { background-color: rgba(46, 32, 22, 0.62); }
+
+        /* Washi tape: torn ends + faint diagonal weave stripes */
+        .washi-strip-butter, .washi-strip-petal, .washi-strip-sage {
+            clip-path: polygon(2% 6%, 97% 0%, 100% 34%, 98% 94%, 3% 100%, 0% 58%);
+        }
+        .washi-strip-butter {
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.28) 0 6px, transparent 6px 12px);
+        }
+        .washi-strip-petal {
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.24) 0 6px, transparent 6px 12px);
+        }
+        .washi-strip-sage {
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.26) 0 6px, transparent 6px 12px);
+        }
+
+        /* Polaroids: fat bottom chin like a real instant print, alternating paste-down tilts in the feed */
+        .polaroid-frame { padding-bottom: 1.35rem; }
+        #scrapbook-feed-container > article:nth-of-type(odd) .polaroid-frame { transform: rotate(-1.4deg); }
+        #scrapbook-feed-container > article:nth-of-type(even) .polaroid-frame { transform: rotate(1.1deg); }
+
+        /* Pressed-botanical corner mark on every journal spread */
+        .journal-spread::after {
+            content: "\2740";
+            position: absolute;
+            right: 14px;
+            bottom: 8px;
+            font-size: 15px;
+            line-height: 1;
+            color: rgba(190, 110, 130, 0.30);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Postage stamps: perforated halo ring */
+        .postage-stamp { outline: 1px dashed rgba(198, 158, 109, 0.55); outline-offset: 3px; }
+
+        /* Soft petal glow on field focus */
+        input:focus, textarea:focus, select:focus {
+            box-shadow: 0 0 0 3px rgba(250, 208, 216, 0.55);
+        }
+
+        /* Toast gets a washi-taped top edge */
+        #toast-message { border-top: 6px solid rgba(250, 208, 216, 0.95); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-petal-200 selection:text-petal-700">
